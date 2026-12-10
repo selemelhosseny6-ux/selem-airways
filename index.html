@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selem Airways</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#07182d;color:white}
+header{padding:24px 8%;background:#041020;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;letter-spacing:2px}
+.logo span{color:#d9b66f}
+nav a{color:white;text-decoration:none;margin-left:20px}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(130deg,#102e50,#07182d)}
+.hero h1{font-size:48px;margin:12px}
+.hero p{color:#c4d2e1}
+.gold{color:#d9b66f}
+main{max-width:1000px;margin:35px auto;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.panel{background:white;color:#10243b;padding:25px;border-radius:14px}
+h2{margin-top:0}
+label{display:block;font-size:12px;font-weight:bold;margin:13px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #ccd3dc;border-radius:7px}
+button{padding:13px;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
+.generate{background:#d9b66f;color:#07182d;width:100%;margin-top:20px}
+.ticket{background:#f5f1e8;color:#10243b;border-radius:14px;overflow:hidden}
+.tickethead{background:#102d4d;color:white;padding:22px;display:flex;justify-content:space-between}
+.ticketbody{padding:25px}
+.route{display:flex;justify-content:space-between;align-items:center;margin:30px 0}
+.city{font-size:35px;font-weight:bold}
+.plane{color:#b38e4e;font-size:22px}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px dashed #aaa;padding-top:20px}
+.details small{display:block;color:#778;margin-bottom:6px}
+.bottom{padding:16px;border-top:1px dashed #aaa;font-size:11px}
+.actions{display:flex;gap:10px;margin-top:15px}
+.actions button{flex:1;background:#d9b66f;color:#07182d}
+footer{text-align:center;padding:30px;color:#9aabba}
+@media(max-width:700px){main{grid-template-columns:1fr}.hero h1{font-size:35px}nav{display:none}}
+@media print{body{background:white}.hero,header,main>.panel,footer,.actions{display:none!important}main{display:block;margin:0}.ticket{border:1px solid #aaa}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ SELEM <span>AIRWAYS</span></div>
+<nav><a href="#home">Home</a><a href="#tickets">Ticket Studio</a></nav>
+</header>
+
+<section class="hero" id="home">
+<div class="gold">WELCOME ABOARD</div>
+<h1>SELEM AIRWAYS</h1>
+<p>Your journey begins here.</p>
+</section>
+
+<main id="tickets">
+<section class="panel">
+<h2>Create your ticket</h2>
+<form id="form">
+<label>PASSENGER NAME</label>
+<input id="name" placeholder="Passenger name" required>
+
+<label>FROM</label>
+<select id="from">
+<option value="RUH">Riyadh</option>
+<option value="CAI">Cairo</option>
+<option value="DXB">Dubai</option>
+<option value="JED">Jeddah</option>
+<option value="LHR">London</option>
+<option value="CDG">Paris</option>
+</select>
+
+<label>TO</label>
+<select id="to">
+<option value="DXB">Dubai</option>
+<option value="CAI">Cairo</option>
+<option value="RUH">Riyadh</option>
+<option value="JED">Jeddah</option>
+<option value="LHR">London</option>
+<option value="CDG">Paris</option>
+</select>
+
+<label>DATE</label>
+<input id="date" type="date" required>
+
+<label>FLIGHT NUMBER</label>
+<input id="flight" value="SA001">
+
+<label>SEAT</label>
+<input id="seat" value="14A">
+
+<label>CLASS</label>
+<select id="class">
+<option>Economy</option>
+<option>Business</option>
+<option>First Class</option>
+</select>
+
+<button class="generate" type="submit">GENERATE TICKET</button>
+</form>
+</section>
+
+<section>
+<div class="ticket">
+<div class="tickethead">
+<strong>✦ SELEM AIRWAYS</strong>
+<strong id="tflight">SA001</strong>
+</div>
+<div class="ticketbody">
+<small>PASSENGER</small>
+<h2 id="tname">YOUR NAME</h2>
+<div class="route">
+<div><div class="city" id="tfrom">RUH</div><small>FROM</small></div>
+<div class="plane">✈ ────</div>
+<div><div class="city" id="tto">DXB</div><small>TO</small></div>
+</div>
+<div class="details">
+<div><small>DATE</small><b id="tdate">--</b></div>
+<div><small>SEAT</small><b id="tseat">14A</b></div>
+<div><small>CLASS</small><b id="tclass">Economy</b></div>
+</div>
+</div>
+<div class="bottom">SELEM AIRWAYS · THANK YOU FOR CHOOSING US</div>
+</div>
+<div class="actions">
+<button onclick="window.print()">PRINT / SAVE PDF</button>
+<button onclick="document.getElementById('form').reset()">RESET</button>
+</div>
+</section>
+</main>
+
+<footer>© 2026 Selem Airways · Official Merch Project</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+$("form").addEventListener("submit",function(e){
+e.preventDefault();
+$("tname").textContent=$("name").value;
+$("tfrom").textContent=$("from").value;
+$("tto").textContent=$("to").value;
+$("tdate").textContent=$("date").value;
+$("tflight").textContent=$("flight").value;
+$("tseat").textContent=$("seat").value;
+$("tclass").textContent=$("class").value;
+});
+</script>
+</body>
+</html>
