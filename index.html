@@ -77,8 +77,15 @@ footer {
 <section class="panel">
 <h2>Create your ticket</h2>
 <form id="form">
+<form id="form">
 <label>PASSENGER NAME</label>
 <input id="name" placeholder="Passenger name" required>
+
+<label>TRIP TYPE</label>
+<select id="tripType">
+<option value="ONE WAY">ONE WAY</option>
+<option value="ROUND TRIP">ROUND TRIP</option>
+</select>
 
 <label>FROM</label>
 <select id="from">
@@ -100,8 +107,13 @@ footer {
 <option value="CDG">Paris</option>
 </select>
 
-<label>DATE</label>
+<label>DEPARTURE DATE</label>
 <input id="date" type="date" required>
+
+<div id="returnDateGroup" style="display:none;">
+<label>RETURN DATE</label>
+<input id="returnDate" type="date">
+</div>
 
 <label>FLIGHT NUMBER</label>
 <input id="flight" value="SA001">
@@ -117,6 +129,7 @@ footer {
 </select>
 
 <button class="generate" type="submit">GENERATE TICKET</button>
+</form>
 </form>
 </section>
 
@@ -138,6 +151,7 @@ footer {
 <div><small>DATE</small><b id="tdate">--</b></div>
 <div><small>SEAT</small><b id="tseat">14A</b></div>
 <div><small>CLASS</small><b id="tclass">Economy</b></div>
+<div><small>RETURN</small><b id="treturn">ONE WAY</b></div>
 </div>
 </div>
 <div class="bottom">SELEM AIRWAYS · THANK YOU FOR CHOOSING US</div>
@@ -169,17 +183,38 @@ footer {
 </section>
 
 <script>
-const $=id=>document.getElementById(id);
-$("form").addEventListener("submit",function(e){
-e.preventDefault();
-$("tname").textContent=$("name").value;
-$("tfrom").textContent=$("from").value;
-$("tto").textContent=$("to").value;
-$("tdate").textContent=$("date").value;
-$("tflight").textContent=$("flight").value;
-$("tseat").textContent=$("seat").value;
-$("tclass").textContent=$("class").value;
+<script>
+const $ = id => document.getElementById(id);
+
+function updateReturnDate() {
+  const isRoundTrip = $("tripType").value === "ROUND TRIP";
+  $("returnDateGroup").style.display = isRoundTrip ? "block" : "none";
+  $("returnDate").required = isRoundTrip;
+}
+
+$("tripType").addEventListener("change", updateReturnDate);
+
+$("form").addEventListener("reset", () => {
+  setTimeout(updateReturnDate, 0);
 });
+
+$("form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  $("tname").textContent = $("name").value;
+  $("tfrom").textContent = $("from").value;
+  $("tto").textContent = $("to").value;
+  $("tdate").textContent = $("date").value;
+  $("tflight").textContent = $("flight").value;
+  $("tseat").textContent = $("seat").value;
+  $("tclass").textContent = $("class").value;
+
+  const isRoundTrip = $("tripType").value === "ROUND TRIP";
+  $("treturn").textContent = isRoundTrip ? $("returnDate").value : "ONE WAY";
+});
+
+updateReturnDate();
+</script>
 </script>
 <section style="background:linear-gradient(145deg,#07152f,#142c50);color:white;padding:45px 20px;text-align:center;border-top:2px solid #d8b45a;border-bottom:2px solid #d8b45a;">
 
