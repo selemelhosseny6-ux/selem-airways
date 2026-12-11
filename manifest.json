@@ -1,12 +1,17 @@
 {
   "name": "Selem Airways",
-  "short_name": "Selem Airways",
+  "short_name": "Selem",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#07152f",
   "theme_color": "#07152f",
   "icons": [
+    {
+      "src": "./selem-airways-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
     {
       "src": "./selem-airways-favicon-tight.png",
       "sizes": "512x512",
