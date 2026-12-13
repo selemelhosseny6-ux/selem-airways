@@ -6,6 +6,8 @@
   "display": "standalone",
   "background_color": "#07152f",
   "theme_color": "#07152f",
+  "description": "Welcome aboard Selem Airways",
+  "orientation": "portrait",
   "icons": [
     {
       "src": "./selem-airways-icon-192.png",
