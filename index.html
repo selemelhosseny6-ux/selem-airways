@@ -177,12 +177,11 @@ footer {
 <th>DESTINATION</th>
 <th>SEAT</th>
 </tr>
-<tr>
-<td>Awaiting passengers</td>
-<td>SA001</td>
-<td>Dubai</td>
-<td>--</td>
+<tbody id="manifestBody">
+<tr id="emptyManifest">
+<td colspan="4" style="padding:12px 6px;color:#b9c5d8;">Awaiting passengers</td>
 </tr>
+</tbody>
 </table>
 </section>
 
@@ -214,6 +213,27 @@ $("form").addEventListener("submit", function(e) {
 
   const isRoundTrip = $("tripType").value === "ROUND TRIP";
   $("treturn").textContent = isRoundTrip ? $("returnDate").value : "ONE WAY";
+
+  const emptyRow = $("emptyManifest");
+  if (emptyRow) emptyRow.remove();
+
+  const row = document.createElement("tr");
+  const values = [
+    $("name").value.trim(),
+    $("flight").value.trim(),
+    $("to").selectedOptions[0].textContent,
+    $("seat").value.trim()
+  ];
+
+  values.forEach(value => {
+    const cell = document.createElement("td");
+    cell.textContent = value;
+    cell.style.padding = "12px 6px";
+    cell.style.borderTop = "1px solid #314766";
+    row.appendChild(cell);
+  });
+
+  $("manifestBody").appendChild(row);
 });
 
 updateReturnDate();
